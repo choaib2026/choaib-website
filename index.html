@@ -1,58 +1,691 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موقع شعيب الشخصي</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعي الشخصي | شعيب</title>
+
+<style>
+
+
+.main-header {
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    background: linear-gradient(
+        135deg,
+        #06152f,
+        #004aad,
+        #008cff
+    );
+
+    border-bottom: 2px solid #00d9ff;
+
+    box-shadow:
+        0 5px 20px rgba(0, 140, 255, 0.4);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* LOGO */
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffffff, #00c8ff);
+    color: #003366;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00c8ff;
+}
+
+.brand-name {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: 0 0 15px #00c8ff;
+}
+
+/* NAVIGATION */
+
+.main-header nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.main-header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-header nav a:hover {
+    color: #00e5ff;
+    text-shadow: 0 0 12px #00e5ff;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .main-header {
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .main-header nav {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* PROJECTS SECTION */
+
+.projects {
+    padding: 70px 20px;
+    text-align: center;
+    background: #070d1b;
+}
+
+.projects h2 {
+    color: #00c8ff;
+    font-size: 35px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px #008cff;
+}
+
+.projects > p {
+    color: #cbd5e1;
+    margin-bottom: 40px;
+}
+
+/* PROJECT CARDS */
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.project-card {
+    position: relative;
+    width: 280px;
+    padding: 30px 25px;
+
+    background: linear-gradient(
+        145deg,
+        #101c32,
+        #062b55,
+        #071426
+    );
+
+    border: 2px solid #075ba8;
+    border-radius: 18px;
+
+    box-shadow: 0 5px 20px rgba(0, 100, 255, 0.15);
+
+    transition: all 0.4s ease;
+}
+
+/* CARD HOVER */
+
+.project-card:hover {
+    transform: translateY(-12px);
+
+    border-color: #00d9ff;
+
+    box-shadow:
+        0 0 15px #008cff,
+        0 0 30px rgba(0, 200, 255, 0.4);
+}
+
+/* PROJECT TITLE */
+
+.project-card h3 {
+    color: #00d9ff;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+/* PROJECT DESCRIPTION */
+
+.project-card p {
+    color: #e2e8f0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* PROJECT CATEGORY */
+
+.project-card span {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 18px;
+
+    color: #00d9ff;
+    border: 1px solid #008cff;
+    border-radius: 20px;
+
+    font-weight: bold;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+    .project-card {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+
+/* PROJECT CARDS STYLING */
+
+.project-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 40px auto;
+}
+
+/* CARD DESIGN */
+
+.project-card {
+    width: 280px;
+    padding: 30px;
+    background: #ffffff;
+    border: 2px solid #e0efff;
+    border-radius: 20px;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(0, 80, 180, 0.12);
+
+    transition: all 0.4s ease;
+}
+
+/* HOVER EFFECT */
+
+.project-card:hover {
+    transform: translateY(-12px);
+    border-color: #008cff;
+
+    box-shadow:
+        0 12px 30px rgba(0, 120, 255, 0.3);
+}
+
+/* CARD TITLE */
+
+.project-card h3 {
+    color: #0066cc;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+/* CARD TEXT */
+
+.project-card p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* CARD BUTTON */
+
+.project-card span {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+
+    background: linear-gradient(135deg, #0066cc, #00c8ff);
+    color: white;
+
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+    .project-card {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+    
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #020617 0%,
+        #003b80 35%,
+        #0066cc 70%,
+        #00c8ff 100%
+    );
+
+    background-attachment: fixed;
+}
+
+
+
+
+header {
+    background: #101a30;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #00c8ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #00c8ff;
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: radial-gradient(circle, #15345a, #080d1a 70%);
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00c8ff, #1745a0);
+    border: 4px solid #00c8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    font-weight: bold;
+    box-shadow: 0 0 30px #008cff;
+}
+
+h1 {
+    font-size: 42px;
+    margin-top: 25px;
+    color: #00c8ff;
+}
+
+.hero p {
+    font-size: 19px;
+    margin: 20px 0;
+    line-height: 1.8;
+    color: #d4e4f5;
+}
+
+.btn {
+    display: inline-block;
+    background: #00aaff;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0066cc;
+    transform: scale(1.05);
+}
+
+.about {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.about h2 {
+    color: #00c8ff;
+    margin-bottom: 20px;
+    font-size: 30px;
+}
+
+.about p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 2;
+}
+
+footer {
+    background: #101a30;
+    padding: 25px;
+    text-align: center;
+    color: #aaa;
+    border-top: 1px solid #00c8ff;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* NAVIGATION BAR STYLING */
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #001f55,
+        #0066cc,
+        #00c8ff
+    );
+
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 140, 255, 0.4);
+}
+
+/* NAVIGATION LINKS */
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.navbar a:hover {
+    color: #00e5ff;
+    border: 2px solid #00e5ff;
+    background: rgba(0, 20, 60, 0.5);
+    box-shadow: 0 0 15px #00c8ff;
+    transform: translateY(-3px);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .navbar {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 20px 15px;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+}
+</style>
+
 </head>
+<link rel="stylesheet" href="style.css">
+
+<section class="skills" id="skills">
+    <h2>My Skills | مهاراتي</h2>
+
+    <div class="skill">
+        <h3>HTML</h3>
+        <p>تعلم تصميم صفحات الويب</p>
+    </div>
+
+    <div class="skill">
+        <h3>CSS</h3>
+        <p>تنسيق وتزيين المواقع</p>
+    </div>
+
+    <div class="skill">
+        <h3>Web Design</h3>
+        <p>تصميم المواقع الإلكترونية</p>
+    </div>
+
+    <div class="skill">
+        <h3>Technology</h3>
+        <p>التكنولوجيا والابتكار</p>
+    </div>
+</section>
 
 <body>
 
-    <header class="main-header">
-        <h1>شعيب</h1>
 
-        <nav>
-            <a href="#home">الرئيسية</a>
-            <a href="#about">من أنا</a>
-            <a href="#skills">مهاراتي</a>
-            <a href="#projects">أعمالي</a>
-            <a href="#contact">تواصل معي</a>
-        </nav>
-    </header>
+<header class="main-header">
 
-    <section id="home" class="hero">
-        <h2>مرحبا بكم في موقعي الشخصي</h2>
-        <p>أنا شعيب، مهتم بالبرمجة وتصميم المواقع.</p>
-        <a href="#about" class="btn">اكتشف المزيد</a>
-    </section>
+    <div class="logo">
+        <span class="logo-icon">S</span>
+        <span>SHOAIB</span>
+    </div>
 
-    <section id="about">
-        <h2>من أنا</h2>
-        <p>أنا شعيب، أتعلم البرمجة وأعمل على تطوير مهاراتي.</p>
-    </section>
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من أنا</a>
+        <a href="#skills">مهاراتي</a>
 
-    <section id="skills">
-        <h2>مهاراتي</h2>
-        <p>HTML - CSS - Web Design</p>
-    </section>
+<section class="projects" id="projects">
 
-    <section id="projects">
-        <h2>أعمالي</h2>
+    <h2>My Projects</h2>
+
+    <p>Welcome to my personal projects</p>
+
+    <a href="#home" class="project-card">
+        <h3>SHOAIB Website</h3>
+        <p>My first personal website using HTML and CSS.</p>
+    </a>
+
+</section>
+
+        <a href="#contact">تواصل معي</a>
+    </nav>
+
+</header>
+
+<header>
+    <div class="logo">SHOAIB</div>
+
+
+<nav class="navbar">
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من أنا</a>
+    <a href="#skills">مهاراتي</a>
+    <a href="#contact">تواصل معي</a>
+</nav>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#about">من أنا</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="avatar">S</div>
+
+<section id="home">
+    <h1>Welcome To SHOAIB Website</h1>
+    <p>مرحبا بكم في موقعي الشخصي</p>
+</section>
+
+<section id="home">
+    <h1>Welcome To SHOAIB Website</h1>
+    <p>مرحبا بكم في موقعي الشخصي</p>
+</section>
+
+
+    <p>
+        أهلاً وسهلاً بكم في موقعي الشخصي.
+        <br>
+        مهتم بالتكنولوجيا والبرمجة وتصميم المواقع.
+    </p>
+
+    <a href="#about" class="btn">اكتشف المزيد</a>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>من أنا؟</h2>
+
+    <p>
+        أنا شعيب، أحب التكنولوجيا وتعلم البرمجة،
+        وأسعى إلى تطوير مهاراتي وإنشاء مشاريع مميزة.
+    </p>
+
+</section>
+
+<footer>
+    جميع الحقوق محفوظة © 2026 | SHOAIB
+</footer>
+
+
+<section class="contact" id="contact">
+
+    <h2>Contact Me | تواصل معي</h2>
+
+    <p>يسعدني تواصلكم معي!</p>
+
+    <div class="contact-info">
+        <p>📧 Email: your-email@example.com</p>
+        <p>🌐 Website: SHOAIB</p>
+    </div>
+
+    <a href="mailto:your-email@example.com" class="contact-btn">
+        أرسل لي رسالة
+    </a>
+
+</section>
+
+
+<section class="projects" id="projects">
+
+    <h2>My Projects</h2>
+    <p>اكتشف مشاريعي وأعمالي الشخصية</p>
+
+    <div class="project-container">
+
         <div class="project-card">
-            <h3>مشروعي الأول</h3>
-            <p>تصميم موقعي الشخصي باستخدام HTML و CSS.</p>
+            <h3>My Personal Website</h3>
+            <p>موقعي الشخصي الأول SHOAIB.</p>
+            <span>HTML & CSS</span>
         </div>
-    </section>
 
-    <section id="contact">
-        <h2>تواصل معي</h2>
-        <p>مرحبا بكم في موقعي.</p>
-    </section>
+        <div class="project-card">
+            <h3>Web Design</h3>
+            <p>تصميم وتطوير المواقع الإلكترونية.</p>
+            <span>Web Design</span>
+        </div>
 
-    <footer>
-        <p>جميع الحقوق محفوظة © شعيب 2026</p>
-    </footer>
+        <div class="project-card">
+            <h3>Future Projects</h3>
+            <p>مشاريع جديدة قادمة مستقبلاً.</p>
+            <span>Coming Soon</span>
+        </div>
+
+    </div>
+
+</section>
 
 </body>
 </html>
